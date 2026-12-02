@@ -1,2 +1,12 @@
 SPEC-raw.md
 work/
+# private notes
+CLAUDE.md
+results/
+# builds
+src/**/bin/
+src/**/obj/
+tools/**/bin/
+tools/**/obj/
+**/__pycache__/
+release/*.zip
