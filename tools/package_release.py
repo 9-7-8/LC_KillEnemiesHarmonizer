@@ -17,8 +17,8 @@ import zipfile
 
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NAME = 'Kill_Enemies_Harmonizer'
-# no public repo yet (it needs her yes): fill this in when there is one
-REPO = ''
+# the public GitHub repo
+REPO = 'https://github.com/9-7-8/LC_KillEnemiesHarmonizer'
 WARNING = "**This hasn't been tested with more than one player.**"
 
 

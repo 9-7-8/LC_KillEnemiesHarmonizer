@@ -43,16 +43,16 @@ How each was checked: **Our game check** = an automated single-player game run o
 |---|---|---|---|
 | [SellBodiesFixed](https://thunderstore.io/c/lethal-company/p/Entity378/SellBodiesFixed/) | 1.14.1 | **Our game check** | Removers wait for its body. Its body (and its mask and corpse-hiding for that kill) can be stopped by the menu. |
 | [Enhanced Monsters](https://thunderstore.io/c/lethal-company/p/VELD/Enhanced_Monsters/) | 1.4.0 | **Our game check** | Items other mods spawn at its hidden corpses land where the enemy died. Its sellable corpse can be stopped by the menu. |
-| [Lategame Upgrades (Hunter)](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) | 3.14.3 | **Code only** | Its Hunter sample can be stopped by the menu. |
-| [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | **Code only** | Its loot drop can be stopped by the menu. |
+| [Lategame Upgrades (Hunter)](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) | 3.14.3 | **Our game check** | Its Hunter sample can be stopped by the menu. (Our check bought no Hunter upgrade, so no sample was due: it showed that LGU's code for the sample was skipped.) |
+| [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | **Our game check** | Its loot drop can be stopped by the menu. |
 | [MobDrops](https://thunderstore.io/c/lethal-company/p/MamboDancer/MobDrops/) | 1.3.0 | **Our game check** | Its drops land where the enemy died, not under the map. Its drop can be stopped by the menu. |
 | [EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) | 0.3.4 | **Our game check** | Its items land where the enemy died, not under the map. Its item can be stopped by the menu. |
-| [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) | 1.4.4 | **Code only** | Its credits can be stopped for kills without a player. |
+| [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) | 1.4.4 | **Our game check** | Its credits can be stopped for kills without a player. |
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | **Our game check** | Its mission reward lands where the last target died, not under the map. Not changed by the menu. |
 | [Body Remover](https://thunderstore.io/c/lethal-company/p/Pandemonius/BodyRemover/) | 1.0.1 | **Our game check** | Waits for SellBodies' bodies and DeathAnimations' animations, then removes as usual. |
-| [EverythingCanDieAlternative](https://thunderstore.io/c/lethal-company/p/Lutschlon/EverythingCanDieAlternative/) | 1.1.83 | **Code only** | Waits for SellBodies' bodies (any Body Spawn Delay) and DeathAnimations' animations, then removes as usual. Its kills without a player count as such. |
+| [EverythingCanDieAlternative](https://thunderstore.io/c/lethal-company/p/Lutschlon/EverythingCanDieAlternative/) | 1.1.83 | **Our game check** | Waits for SellBodies' bodies (any Body Spawn Delay) and DeathAnimations' animations, then removes as usual. Its kills without a player count as such. |
 | [EverythingCanDie](https://thunderstore.io/c/lethal-company/p/TheFluff/EverythingCanDie/) | 1.3.1 | **Code only** | Waits for DeathAnimations' animations before hiding the corpse, and for SellBodies' Hygrodere body before removing a Blob. |
-| [DeathAnimations](https://thunderstore.io/c/lethal-company/p/chillosopher/DeathAnimations/) | 0.1.5 | **Code only** | Its animations play to the end before a corpse is removed or hidden. |
+| [DeathAnimations](https://thunderstore.io/c/lethal-company/p/chillosopher/DeathAnimations/) | 0.1.5 | **Our game check** | Its animations play to the end before a corpse is removed or hidden. |
 | [FairAI](https://thunderstore.io/c/lethal-company/p/TheFluff/FairAI/) | 1.6.1 | **Code only** | Its trap kills count as kills without a player. |
 | [Natural Selection](https://thunderstore.io/c/lethal-company/p/Fandovec03/Natural_selection/) | 0.4.19 | **Code only** | Enemies killing enemies count as kills without a player. |
 | [LostEnemyFix](https://thunderstore.io/c/lethal-company/p/JacobG5/LostEnemyFix/) | 1.1.1 | **Code only** | Its clean-up of stuck enemies counts as a kill without a player. |
@@ -77,5 +77,59 @@ For 0.2.0, needing a test with two players first:
 
 [LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/) is optional; with it, these are in its in-game menu with their descriptions.
 
+## Testing
+**Nobody has played with it by hand yet, and it hasn't been tested with more than one player.** Everything below is **our own automated
+checks**, not proof that it works in a real game with friends. They all ran on Lethal Company **v81**, on one Windows PC, with **one
+player** (the host), on 2026-12-02, with version 0.1.0.
+
+### How a check works
+1. `sh tools/keh_test.sh <profile> tools/tests/<steps>.txt` puts the build into one of our `KEH-` test profiles (made in a mod manager,
+   with only the mods named below and their libraries) and starts the game through Steam. It won't start while the game is open.
+2. A separate test driver (the Modpack Builder smoke test's `--mb-kill` mode; it's not part of this mod, and the release DLL has no test
+   code) starts a new save, lands on 41 Experimentation and, for each step in the steps file, spawns an enemy inside and kills it:
+   "by player" = hit by the player, "by none" = hit with no player (like a trap or another enemy), "by destroy" = removed the way
+   stuck-enemy clean-up does it. It can also turn this mod's settings off and on, or pick menu choices, between kills.
+3. For each kill it reports what happened to the enemy (hidden at -10000, removed, or still there), the ship's credits before and after,
+   and every item that appeared, with **where it ended up** and how far from where the enemy died.
+4. Then it lets the player die, waits for the ship to leave and checks the player is alive again in orbit, and quits.
+5. Its report and `LogOutput.log` are read after every run. Each profile was also run with this mod turned off first, to see the clash.
+
+Without the game, `tools/health_test` checks that every class, method and field name this mod uses in the other mods' DLLs exists, with
+the right shape, in the exact versions in the table above.
+
+### What the checks showed
+- **Nothing installed** (KEH-Alone): it logs that it does nothing, makes no settings file, and kills are as in the plain game.
+- **Drops under the map** (KEH-Void: Enhanced Monsters, MobDrops, EnemyLoot, Huntdown): turned off, MobDrops' and EnemyLoot's items
+  ended up at -10000. Turned on, they and Huntdown's mission reward were within 0.3 m of where the enemy died.
+- **Bodies** (KEH-Bodyremover: SellBodies, Body Remover): turned off, the Hoarding Bug was removed after 2.7 s and no body came.
+  Turned on, the body came at 3.8 s and the enemy was removed at 4.3 s.
+- **Bodies** (KEH-Ecda: SellBodies with a 6 s delay, EverythingCanDieAlternative, DeathAnimations): turned off, no body for a
+  Hygrodere, Jester or Spore Lizard. Turned on, each body came, then the enemy was removed.
+- **Animations** (KEH-Fluff: SellBodies, EverythingCanDie, DeathAnimations): the dead Jester was kept until its animation ended
+  (0.8 s) before EverythingCanDie hid it. (Hygrodere: see the runs below.)
+- **Choices** (KEH-Rewards: SellBodies, GetLootForKills, MobDrops, EnemyLoot, MoneyForKills, Lategame Upgrades, FairAI, Natural
+  Selection, LostEnemyFix): every "What a kill gives" choice left only its own item (credits still paid). "Only kills by players"
+  stopped every item and the credits for a kill with no player and for a clean-up, and paid as usual for a player's kill.
+
+### Not tested
+- **Playing by hand, and more than one player**, including guests getting the host's choices.
+- The LethalConfig menu itself, opened and changed by hand, and how "(not ready)" choices look.
+- FairAI's traps, Natural Selection's fights and LostEnemyFix's clean-up themselves: the checks only killed enemies the same way they do.
+- A real Hunter sample (no Hunter upgrade was bought), DeathAnimations with Body Remover, and enemies other than the ones named above.
+- Moons other than Experimentation, other versions of these mods, and full modpacks.
+
 ## Licence
 GPL-3.0. The supported mods belong to their creators; nothing of theirs is included.
+
+<details><summary>Every test run (6)</summary>
+
+| Date | Profile | Mod version | Game | Players | Other mods | What was done | Result |
+|---|---|---|---|---|---|---|---|
+| 2026-12-02 10:36 | KEH-Alone | 0.1.0 | v81 | 1 (host) | none | Hoarding Bug and Bunker Spider killed, by a player and by none | It did nothing, no settings file. All 7 steps passed |
+| 2026-12-02 10:40 | KEH-Void | 0.1.0 | v81 | 1 (host) | Enhanced Monsters, MobDrops, EnemyLoot, Huntdown, LethalConfig | Kills with this mod off and on, two "What a kill gives" choices, a Huntdown target | Off: items at -10000. On: all items within 0.3 m of the death; choices stopped the right mods. All 7 steps passed |
+| 2026-12-02 10:56 | KEH-Bodyremover | 0.1.0 | v81 | 1 (host) | SellBodies, Body Remover | Kills with this mod off and on | Off: no body. On: body at 3.8 s, removed at 4.3 s. Body Remover's own "Collection was modified" error (3 times) |
+| 2026-12-02 11:35 | KEH-Ecda | 0.1.0 | v81 | 1 (host) | SellBodies (6 s delay), EverythingCanDieAlternative, DeathAnimations, LethalNetworkAPI | Hygrodere, Jester, Spore Lizard with this mod off and on | Off: no bodies. On: all 3 bodies, then removed. All 7 steps passed |
+| 2026-12-02 11:39 | KEH-Fluff | 0.1.0 | v81 | 1 (host) | SellBodies, EverythingCanDie, DeathAnimations | Hygrodere and Jester with this mod off and on | Jester kept for its animation. **Failed:** the Hygrodere was still removed before its body. Fixed, run again below |
+| 2026-12-02 11:43 | KEH-Rewards | 0.1.0 | v81 | 1 (host) | SellBodies, GetLootForKills, MobDrops, EnemyLoot, MoneyForKills, Lategame Upgrades, FairAI, Natural Selection, LostEnemyFix, LethalConfig | 9 kills: defaults, each "What a kill gives" choice, "Only kills by players" with a player, no player and a clean-up | Every choice did what it says. All 7 steps passed |
+
+</details>
