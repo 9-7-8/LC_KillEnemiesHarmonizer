@@ -1,0 +1,17 @@
+{
+ "Entity378/SellBodiesFixed": {"version": "1.14.1", "how": "code"},
+ "VELD/Enhanced_Monsters": {"version": "1.4.0", "how": "code"},
+ "malco/Lategame_Upgrades": {"version": "3.14.3", "how": "code"},
+ "TheFluff/GetLootForKills": {"version": "1.2.5", "how": "code"},
+ "MamboDancer/MobDrops": {"version": "1.3.0", "how": "code"},
+ "N4ghtwolf/EnemyLoot": {"version": "0.3.4", "how": "code"},
+ "Plotection/MoneyForKills": {"version": "1.4.4", "how": "code"},
+ "doggosuki/Huntdown": {"version": "1.6.5", "how": "code"},
+ "Pandemonius/BodyRemover": {"version": "1.0.1", "how": "code"},
+ "Lutschlon/EverythingCanDieAlternative": {"version": "1.1.83", "how": "code"},
+ "TheFluff/EverythingCanDie": {"version": "1.3.1", "how": "code"},
+ "chillosopher/DeathAnimations": {"version": "0.1.5", "how": "code"},
+ "TheFluff/FairAI": {"version": "1.6.1", "how": "code"},
+ "Fandovec03/Natural_selection": {"version": "0.4.19", "how": "code"},
+ "JacobG5/LostEnemyFix": {"version": "1.1.1", "how": "code"}
+}

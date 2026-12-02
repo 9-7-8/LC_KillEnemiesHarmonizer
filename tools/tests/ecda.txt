@@ -1,0 +1,9 @@
+# KEH-Ecda: SellBodies (Body Spawn Delay 6 s) + EverythingCanDieAlternative + DeathAnimations.
+set|nine78.killenemiesharmonizer|General|Enabled|false
+kill|Blob|player|12|blob, harmonizer off
+kill|Jester|player|12|jester, harmonizer off
+kill|Puffer|player|12|spore lizard, harmonizer off
+set|nine78.killenemiesharmonizer|General|Enabled|true
+kill|Blob|player|12|blob, harmonizer on
+kill|Jester|player|12|jester, harmonizer on
+kill|Puffer|player|12|spore lizard, harmonizer on

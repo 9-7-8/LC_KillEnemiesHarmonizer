@@ -1,0 +1,13 @@
+# KEH-Void: Enhanced Monsters + MobDrops + EnemyLoot + Huntdown. Items should land where the enemy died, not at -10000.
+set|nine78.killenemiesharmonizer|General|Enabled|false
+kill|Hoarding bug|player|7|bug, harmonizer off
+kill|Bunker Spider|player|7|spider, harmonizer off
+set|nine78.killenemiesharmonizer|General|Enabled|true
+kill|Hoarding bug|player|7|bug, harmonizer on
+kill|Bunker Spider|player|7|spider, harmonizer on
+set|nine78.killenemiesharmonizer|What happens on a kill|What a kill gives|Only a random piece of scrap
+kill|Hoarding bug|player|7|bug, only scrap
+set|nine78.killenemiesharmonizer|What happens on a kill|What a kill gives|Only the enemy's body, to sell
+kill|Hoarding bug|player|7|bug, only the body
+set|nine78.killenemiesharmonizer|What happens on a kill|What a kill gives|Everything each mod gives, all together
+targets|Huntdown.Mission|AliveEnemies|player|10

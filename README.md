@@ -1,0 +1,64 @@
+# Kill Enemies Harmonizer
+
+For modpacks: makes mods that change what happens when an enemy dies work together. **It does nothing on its own.** With none of the
+mods below installed, it doesn't patch anything or even write a settings file. It adds no items, rewards or rules of its own: it only
+fixes clashes between those mods, and lets the host choose when several of them pay for the same kill.
+
+**This hasn't been tested with more than one player.** Every fix and choice below was tested in single-player games (or only read
+in the code, where the table says so). Guests get the host's choices, but nobody has checked that in a real lobby yet.
+
+## What it fixes
+- **Drops lost under the map.** Enhanced Monsters hides a dead enemy far below the map the moment it dies, so it can be picked up as
+  scrap. MobDrops, EnemyLoot and Huntdown's mission reward then spawn their items where the enemy *is*, and they end up down there too.
+  They now land where the enemy died.
+- **Bodies that never come.** SellBodies spawns its body a few seconds after a kill (4 s by default), from the dead enemy itself.
+  Body Remover (3 s), EverythingCanDieAlternative (0.5 s, or 4.5 s with SellBodies) and EverythingCanDie (Blobs, 0.1 s) remove the
+  enemy first, and the body never comes. They now wait until it has spawned, then carry on as usual.
+- **Death animations cut short.** DeathAnimations' animations for the Jester, Old Bird, Barber, Ghost Girl, Hygrodere, Coil-head and
+  Spore Lizard need the dead enemy to stay. The same three mods remove or hide it within a second or so. They now wait until the
+  animation has ended. You no longer need to turn off despawning in EverythingCanDieAlternative by hand.
+
+## Choices for the host
+Some mods pay for the same kill, and some let enemies die without a player. When at least two of your mods do this, the host gets a
+menu, **What happens on a kill**, in this mod's settings (LethalConfig shows it in game; changes count straight away, even in a lobby).
+Each line only shows choices your installed mods can give, and the first choice of each line always keeps every mod as it is.
+
+| Line | Shown when | Choices |
+|---|---|---|
+| **What a kill gives** | two or more kinds of item drop from one kill | Everything each mod gives, all together (default) · Only the enemy's body, to sell · Only a Hunter sample · Only a drop from the enemy's loot list · Only a random piece of scrap · Only the enemy's special item |
+| **Which kills pay** | a mod pays for kills, and a mod lets enemies die without a player | Every kill, as now (default) · Only kills by players |
+
+- Credits for a kill (MoneyForKills) aren't items, so "What a kill gives" never stops them. "Which kills pay" does.
+- A player counts as the killer if they hit the enemy in the 5 seconds before it died. Traps, turrets, other enemies and the clean-up of
+  stuck enemies (LostEnemyFix) don't.
+- A choice marked **(not ready)** hasn't passed a game test with that mod yet. It can't be picked: the line stays on the default.
+- Huntdown's reward is for a mission, not a kill, so neither line changes it.
+
+## Supported mods
+How each was checked: **In game** = tested in a game run with this version; **Code only** = we read its code (decompiled), but haven't run it with this mod yet.
+
+| Mod | Version | Checked | What we do with it |
+|---|---|---|---|
+TABLE
+
+## Not fixed
+- **Enhanced Monsters and SellBodies can't be used together.** Enhanced Monsters tells BepInEx it's incompatible with SellBodies, so it isn't loaded. Pick one.
+- EnemyLoot's "Drop Mask" setting works the wrong way round (its mask drops only when it's off). That's inside EnemyLoot, and it's left as it is.
+- KillableEnemies kills enemies without the game's usual kill, so no other mod pays for those kills. That's how it works, and it's left as it is.
+- Mods we don't support that change enemy deaths get a warning for the host. Their patches and settings are never changed.
+
+## Planned
+For 0.2.0, needing a test with two players first:
+- GetLootForKills: when a guest's game owns the enemy, its drop only appears for that guest.
+- MobDrops: every guest gets an extra copy of each drop that only they can see.
+- MoneyForKills: each player's game adds the credits by itself, with its own settings, so players can end up with different amounts.
+
+## Settings
+`BepInEx/config/nine78.killenemiesharmonizer.cfg` (only made when at least one supported mod is installed):
+- **General / Enabled** (on): turn everything off, straight away. Every mod then works as if this one wasn't installed.
+- **What happens on a kill**: the lines above, if your mods need them.
+
+[LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/) is optional; with it, these are in its in-game menu with their descriptions.
+
+## Licence
+GPL-3.0. The supported mods belong to their creators; nothing of theirs is included.

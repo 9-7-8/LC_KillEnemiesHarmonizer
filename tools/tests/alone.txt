@@ -1,0 +1,3 @@
+# KEH-Alone: none of the supported mods. It must do nothing.
+kill|Hoarding bug|player|6|bug
+kill|Bunker Spider|none|6|spider

@@ -1,0 +1,7 @@
+# KEH-Fluff: SellBodies + EverythingCanDie (TheFluff) + DeathAnimations.
+set|nine78.killenemiesharmonizer|General|Enabled|false
+kill|Blob|player|10|blob, harmonizer off
+kill|Jester|player|10|jester, harmonizer off
+set|nine78.killenemiesharmonizer|General|Enabled|true
+kill|Blob|player|10|blob, harmonizer on
+kill|Jester|player|10|jester, harmonizer on

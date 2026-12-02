@@ -1,0 +1,18 @@
+# KEH-Rewards: SellBodies, GetLootForKills, MobDrops, EnemyLoot, MoneyForKills, LGU + FairAI, Natural Selection, LostEnemyFix.
+# LGU's Hunter isn't bought, so its sample never spawns: the probe shows whether its method ran (it records the enemy's id first).
+probe|MoreShipUpgrades.Patches.Enemies.EnemyAIPatcher|currentEnemy
+kill|Hoarding bug|player|7|defaults, by a player
+kill|Hoarding bug|none|7|defaults, by a trap
+set|nine78.killenemiesharmonizer|What happens on a kill|What a kill gives|Only the enemy's body, to sell
+kill|Hoarding bug|player|7|only the body
+set|nine78.killenemiesharmonizer|What happens on a kill|What a kill gives|Only a drop from the enemy's loot list
+kill|Hoarding bug|player|7|only the loot list
+set|nine78.killenemiesharmonizer|What happens on a kill|What a kill gives|Only the enemy's special item
+kill|Hoarding bug|player|7|only the special item
+set|nine78.killenemiesharmonizer|What happens on a kill|What a kill gives|Everything each mod gives, all together
+set|nine78.killenemiesharmonizer|What happens on a kill|Which kills pay|Only kills by players
+kill|Hoarding bug|none|7|players only, by a trap
+kill|Hoarding bug|player|7|players only, by a player
+kill|Hoarding bug|destroy|5|players only, clean-up
+set|nine78.killenemiesharmonizer|What happens on a kill|Which kills pay|Every kill, as now
+kill|Hoarding bug|destroy|5|every kill, clean-up

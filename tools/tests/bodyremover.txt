@@ -1,0 +1,6 @@
+# KEH-Bodyremover: SellBodies + Body Remover. The body should spawn before the enemy is removed.
+set|nine78.killenemiesharmonizer|General|Enabled|false
+kill|Hoarding bug|player|8|bug, harmonizer off
+set|nine78.killenemiesharmonizer|General|Enabled|true
+kill|Hoarding bug|player|8|bug, harmonizer on
+kill|Bunker Spider|player|8|spider, harmonizer on
