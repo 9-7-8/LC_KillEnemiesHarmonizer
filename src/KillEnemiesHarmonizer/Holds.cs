@@ -17,6 +17,7 @@ namespace KillEnemiesHarmonizer
         /// <summary>SellBodies spawns its body in a coroutine on the enemy, so it never comes if the enemy is removed first.</summary>
         static readonly Dictionary<int, float> bodyDue = new Dictionary<int, float>();
         static readonly Dictionary<int, float> heldSince = new Dictionary<int, float>();
+        static readonly Dictionary<int, float> animSeen = new Dictionary<int, float>();
         const float Margin = 0.5f;
 
         static FieldInfo sbCurrentEnemy, waitSeconds;
@@ -24,7 +25,7 @@ namespace KillEnemiesHarmonizer
         static IDictionary daControllers;
         static readonly Type[] animated = { typeof(JesterAI), typeof(RadMechAI), typeof(DressGirlAI), typeof(ClaySurgeonAI), typeof(BlobAI), typeof(SpringManAI), typeof(PufferAI) };
 
-        internal static void Clear() { bodyDue.Clear(); heldSince.Clear(); }
+        internal static void Clear() { bodyDue.Clear(); heldSince.Clear(); animSeen.Clear(); }
 
         internal static void Patch(Harmony harmony, Plan plan)
         {
@@ -84,7 +85,10 @@ namespace KillEnemiesHarmonizer
             if (daControllers == null || !enemy.isEnemyDead || !animated.Any(t => t.IsInstanceOfType(enemy))) return false;
             var animator = enemy.creatureAnimator;
             if (animator == null || !animator.isActiveAndEnabled || !ContainsValue(animator.runtimeAnimatorController)) return false;
-            float since = Time.time - (Deaths.Of(enemy)?.When ?? Time.time);
+            int id = enemy.GetInstanceID();
+            // died while we weren't recording (turned off): count from when we first saw it dead
+            if (!animSeen.TryGetValue(id, out float seen)) animSeen[id] = seen = Deaths.Of(enemy)?.When ?? Time.time;
+            float since = Time.time - seen;
             if (since > 20f) return false; // never forever
             if (since < 0.5f || animator.IsInTransition(0)) return true;
             return animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f;

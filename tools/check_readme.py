@@ -4,7 +4,8 @@
 
 1. Every mod in roster.json has a row in the "Supported mods" table, linked to its Thunderstore page, with the exact version and
    "how it was checked" from versions.json, and every label used is explained.
-2. "In game" is only allowed for mods versions.json says were tested in a game run (it names the run).
+2. "Our game check" is only allowed for mods versions.json says were in one of our automated game runs (it names the run).
+   Nothing is called "tested": that word is kept for human play with two clients over LAN, which hasn't happened yet.
 3. LethalConfig (optional) is linked, the multiplayer warning is near the top, and 0.2.0's plans are listed.
 4. No private names."""
 import json
@@ -15,7 +16,7 @@ import sys
 sys.stdout.reconfigure(encoding='utf8')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LINK = 'https://thunderstore.io/c/lethal-company/p/'
-LABELS = {'game': 'In game', 'code': 'Code only'}
+LABELS = {'auto': 'Our game check', 'code': 'Code only'}
 problems = []
 
 
@@ -50,8 +51,8 @@ for key, mod in roster['mods'].items():
         continue
     if v['how'] not in LABELS:
         problems.append(f'{page}: versions.json says {v["how"]!r}')
-    if v['how'] == 'game' and not v.get('run'):
-        problems.append(f'{page}: "In game" needs the game run that tested it in versions.json')
+    if v['how'] == 'auto' and not v.get('run'):
+        problems.append(f'{page}: "Our game check" needs the run in versions.json')
     rows = [r for r in table.splitlines() if f'{LINK}{page}/)' in r]
     if len(rows) != 1:
         problems.append(f'{key}: {len(rows)} rows for {page} under Supported mods')

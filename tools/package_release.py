@@ -1,7 +1,9 @@
 """python -I tools/package_release.py
-Builds the Thunderstore package release/Kill_Enemies_Harmonizer-<version>.zip. It never posts anything. Build the mod first:
+Builds release/Kill_Enemies_Harmonizer-<version>.zip, laid out like a Thunderstore package so mod managers can import it.
+For now it's only for a GitHub release (her rule, 2026-12-02: nothing goes to Thunderstore). It never posts anything. Build the mod first:
 dotnet build -c Release src/KillEnemiesHarmonizer
-and package the DLL that passed the game tests (don't build again after them).
+and package the DLL that passed our game checks (don't build again after them). The Release DLL must hold no test code:
+this checks its types with ilspycmd.
 
 The store page is README.md, with badges added, so the two always match."""
 import glob
@@ -47,8 +49,8 @@ need(readme.startswith('# Kill Enemies Harmonizer\n\n'), 'the README starts diff
 need(WARNING in readme[:2500], 'the multiplayer warning has to be near the top of the README')
 style = 'style=flat-square&labelColor=1d1f24'
 badges = '\n'.join((
-    f'![Lethal Company: tested on v81](https://img.shields.io/badge/Lethal%20Company-tested%20on%20v81-3f9b57?{style})',
-    f'![players: only tested with one](https://img.shields.io/badge/players-only%20tested%20with%20one-c9822b?{style})',
+    f'![Lethal Company: v81](https://img.shields.io/badge/Lethal%20Company-v81-3f9b57?{style})',
+    f'![players: not tested by hand yet](https://img.shields.io/badge/players-not%20tested%20by%20hand%20yet-c9822b?{style})',
     f'[![needs: BepInEx 5](https://img.shields.io/badge/needs-BepInEx%205-3f9b57?{style})](https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/)',
     f'[![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-3f9b57?{style})](https://www.gnu.org/licenses/gpl-3.0.html)'))
 page = readme.replace('# Kill Enemies Harmonizer\n\n', f'# Kill Enemies Harmonizer\n\n{badges}\n\n', 1)
@@ -60,7 +62,7 @@ manifest = {
     'name': NAME,
     'version_number': version,
     'website_url': REPO,
-    'description': "For modpacks: makes mods that change what happens when an enemy dies work together (drops, bodies, corpse removers, death animations). Does nothing on its own. Only tested with one player.",
+    'description': "For modpacks: makes mods that change what happens when an enemy dies work together (drops, bodies, corpse removers, death animations). Does nothing on its own. Not tested by hand yet.",
     'dependencies': ['BepInEx-BepInExPack-5.4.2305'],
 }
 need(len(manifest['description']) <= 250, f"the description has {len(manifest['description'])} characters")
@@ -70,6 +72,15 @@ with open(at('release', 'icon.png'), 'rb') as f:
 dll = os.path.join(src, 'bin', 'Release', 'netstandard2.1', 'KillEnemiesHarmonizer.dll')
 for f in glob.glob(os.path.join(src, '*.cs')) + glob.glob(os.path.join(src, '*.csproj')) + [os.path.join(src, 'roster.json')]:
     need(os.path.getmtime(dll) >= os.path.getmtime(f), f'build again: {os.path.basename(f)} is newer than the DLL')
+
+# no test harness, self-test or test-driver code in a release (her rule, 2026-12-02)
+types = subprocess.run(['ilspycmd', '-l', 'c', dll], capture_output=True, text=True, encoding='utf8')
+need(types.returncode == 0, 'ilspycmd failed: ' + types.stderr[-300:])
+classes = [t[6:] for t in types.stdout.splitlines() if t.startswith('Class ')]
+test_types = [t for t in classes if re.search(r'Test|Driver|Harness|Smoke', t)]
+need(not test_types, 'test code in the release DLL: ' + ', '.join(test_types))
+need(len(classes) > 10, 'ilspycmd listed no classes')
+print(f'  {len(classes)} classes in the DLL, none for tests')
 
 out = at('release', f'{NAME}-{version}.zip')
 inside = 'BepInEx/plugins/KillEnemiesHarmonizer/KillEnemiesHarmonizer.dll'

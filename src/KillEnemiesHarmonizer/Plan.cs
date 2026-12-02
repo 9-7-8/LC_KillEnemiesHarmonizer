@@ -31,7 +31,7 @@ namespace KillEnemiesHarmonizer
             internal RosterChoice Roster;
             /// <summary>The installed mods that pay something this choice stops.</summary>
             internal List<RosterMod> Stops = new List<RosterMod>();
-            internal bool Ready => Stops.All(m => m.Stop == "tested");
+            internal bool Ready => Stops.All(m => m.Stop == "checked");
             internal string Text => Roster.Text + (Ready ? "" : " (not ready)");
         }
 

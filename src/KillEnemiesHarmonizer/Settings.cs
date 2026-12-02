@@ -27,7 +27,7 @@ namespace KillEnemiesHarmonizer
                 string about = line.Roster.Id == "gives"
                     ? "Several of your mods pay for the same kill. Choose what one kill gives. The first choice keeps every mod's own drop. Credits for a kill aren't items, so they don't change here."
                     : "Some of your mods let enemies die without a player (traps, other enemies, clean-up of stuck enemies). Choose whether those deaths pay like kills. A player counts as the killer if they hit the enemy in the last " + Deaths.PlayerWindow + " seconds before it died.";
-                string notReady = line.Choices.Any(ch => !ch.Ready) ? " Choices marked (not ready) haven't passed a game test with your mods yet, so they can't be picked." : "";
+                string notReady = line.Choices.Any(ch => !ch.Ready) ? " Choices marked (not ready) haven't passed our game checks with your mods yet, so they can't be picked." : "";
                 var entry = c.Bind(Menu, line.Roster.Label, line.Default.Text,
                     new ConfigDescription(about + notReady, new AcceptableValueList<string>(line.Choices.Select(ch => ch.Text).ToArray())));
                 lines[line.Roster.Id] = entry;
@@ -47,7 +47,7 @@ namespace KillEnemiesHarmonizer
         {
             var picked = line.Choices.FirstOrDefault(ch => ch.Text == entry.Value);
             if (picked == null || picked.Ready) return;
-            Support.Warn($"\"{picked.Roster.Text}\" isn't ready yet: stopping {string.Join(", ", picked.Stops.Where(m => m.Stop != "tested").Select(m => m.Key))} hasn't been tested in the game. {line.Roster.Label} stays as \"{line.Default.Roster.Text}\".");
+            Support.Warn($"\"{picked.Roster.Text}\" isn't ready yet: stopping {string.Join(", ", picked.Stops.Where(m => m.Stop != "checked").Select(m => m.Key))} hasn't passed our game checks yet. {line.Roster.Label} stays as \"{line.Default.Roster.Text}\".");
             resetting = true;
             try { entry.Value = line.Default.Text; }
             finally { resetting = false; }
