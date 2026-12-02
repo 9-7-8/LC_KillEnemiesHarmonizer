@@ -81,6 +81,8 @@ For 0.2.0, needing a test with two players first:
 ## Testing
 **Help test it with two players:** [how to test](https://9-7-8.github.io/LC_KillEnemiesHarmonizer/test-logs/HOW-TO-TEST.html) gives the mods to install, who does what, and where to send the logs.
 
+**Test logs:** [automated two-client LAN checks](https://github.com/9-7-8/LC_KillEnemiesHarmonizer/tree/master/test-logs): two copies of the game on one PC over LAN, driven by a test plugin. They catch basic multiplayer errors; they are our own automated checks, not human play.
+
 **Nobody has played with it by hand yet, and it hasn't been tested with more than one player.** Everything below is **our own automated
 checks**, not proof that it works in a real game with friends. They all ran on Lethal Company **v81**, on one Windows PC, with **one
 player** (the host), on 2026-12-02, with version 0.1.0. The last three runs in TESTING.md used the exact DLL in the release; the
