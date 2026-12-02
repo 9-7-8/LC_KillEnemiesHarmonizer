@@ -1,0 +1,63 @@
+DONE
+0 exceptions, 0 errors
+
+   14.3 s  OK   reached the main menu (LAN mode)
+   14.3 s  OK   Steam is off (LAN mode)
+   34.3 s  OK   hosting a LAN lobby on 127.0.0.1, in the ship
+   62.5 s  OK   the client joined (players connected: 2)
+  108.6 s  OK   landed on 41 Experimentation (interior built: True)
+  148.6 s  OK   found a scrap item to collect: Metal sheet
+  153.6 s  OK   picked up Metal sheet
+  160.6 s  OK   dropped Metal sheet in the ship (in ship: True)
+  220.4 s  OK   pulled the lever: ship took off, back in orbit
+  235.4 s  OK   both players alive in orbit (host's view)
+  238.4 s  OK   the client left
+
+--- facts ---
+FACT game_version = 81
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 84066258
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 0
+FACT orbit_start.items_total = 2
+FACT orbit_start.item_names = clipboard x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 70254685
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 9
+FACT landed.scrap_on_moon_value = 289
+FACT landed.scrap_in_ship = 0
+FACT landed.items_total = 16
+FACT landed.item_names = Apparatus x1, Big bolt x1, Bottles x1, clipboard x1, Gift x1, Key x5, Large axle x1, Metal sheet x3, Plastic fish x1, Sticky note x1
+FACT landed.enemies = 0
+FACT landed.credits = 60
+FACT collect.item = Metal sheet
+FACT collect.value = 14
+FACT collect.held_by_host = True
+FACT collect.in_ship = True
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 70254685
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 9
+FACT before_leaving.scrap_on_moon_value = 280
+FACT before_leaving.scrap_in_ship = 1
+FACT before_leaving.items_total = 17
+FACT before_leaving.item_names = Apparatus x1, Big bolt x1, Body x1, Bottles x1, clipboard x1, Gift x1, Key x5, Large axle x1, Metal sheet x3, Plastic fish x1, Sticky note x1
+FACT before_leaving.enemies = 4
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 70254685
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 1
+FACT orbit_end.items_total = 3
+FACT orbit_end.item_names = clipboard x1, Metal sheet x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- errors and exceptions ---
