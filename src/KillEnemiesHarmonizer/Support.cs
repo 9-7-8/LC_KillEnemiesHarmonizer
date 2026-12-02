@@ -68,7 +68,9 @@ namespace KillEnemiesHarmonizer
             yield return AccessTools.DeclaredMethod(typeof(EnemyAI), nameof(EnemyAI.KillEnemyOnOwnerClient));
             yield return AccessTools.DeclaredMethod(typeof(EnemyAI), nameof(EnemyAI.KillEnemyServerRpc));
             foreach (var t in typeof(EnemyAI).Assembly.GetTypes().Where(t => t.IsSubclassOf(typeof(EnemyAI))))
-                if (AccessTools.DeclaredMethod(t, nameof(EnemyAI.KillEnemy)) is MethodInfo m) yield return m;
+                // not AccessTools.DeclaredMethod: it logs a warning for every enemy that doesn't override KillEnemy
+                foreach (var m in t.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                    if (m.Name == nameof(EnemyAI.KillEnemy)) yield return m;
         }
 
         static PluginInfo PluginOf(MethodInfo patch)

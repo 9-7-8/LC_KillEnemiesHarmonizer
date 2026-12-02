@@ -20,7 +20,7 @@ namespace KillEnemiesHarmonizer
         static readonly Dictionary<int, float> animSeen = new Dictionary<int, float>();
         const float Margin = 0.5f;
 
-        static FieldInfo sbCurrentEnemy, waitSeconds;
+        static FieldInfo sbCurrentEnemy;
         static PropertyInfo sbCfg, sbDelay;
         static IDictionary daControllers;
         static readonly Type[] animated = { typeof(JesterAI), typeof(RadMechAI), typeof(DressGirlAI), typeof(ClaySurgeonAI), typeof(BlobAI), typeof(SpringManAI), typeof(PufferAI) };
@@ -30,7 +30,6 @@ namespace KillEnemiesHarmonizer
         internal static void Patch(Harmony harmony, Plan plan)
         {
             if (!plan.Bodies && !plan.Animations) return;
-            waitSeconds = AccessTools.Field(typeof(WaitForSeconds), "m_Seconds");
             if (plan.Bodies)
             {
                 sbCurrentEnemy = Roster.Field("SellBodies", "SellBodies.Patches.KillEnemyServerRpcPatcher:currentEnemy");
@@ -124,7 +123,7 @@ namespace KillEnemiesHarmonizer
                 if (heldSince.TryGetValue(id, out float since))
                 {
                     heldSince.Remove(id);
-                    Plugin.Log.LogInfo($"{remover} can have the dead {enemy.enemyType?.enemyName} now (kept {Time.time - since:0.0} s longer; it died {Time.time - (Deaths.Of(enemy)?.When ?? since):0.0} s ago).");
+                    Plugin.Log.LogInfo($"{remover} can have the dead {enemy.enemyType?.enemyName} now (kept {Time.time - since:0.0} s longer).");
                 }
                 return false;
             }
@@ -135,8 +134,6 @@ namespace KillEnemiesHarmonizer
             }
         }
 
-        static float Seconds(WaitForSeconds w) => waitSeconds?.GetValue(w) is float f ? f : 0f;
-
         static void WrapEcda(ref IEnumerator __result, object[] __args) => Wrap(ref __result, __args, false, "EverythingCanDieAlternative");
         static void WrapFluff(ref IEnumerator __result, object[] __args) => Wrap(ref __result, __args, true, "EverythingCanDie");
 
@@ -146,20 +143,21 @@ namespace KillEnemiesHarmonizer
             if (__result != null && !(enemy is null)) __result = Waiting(__result, enemy, fluff, remover);
         }
 
-        /// <summary>Runs the remover's own coroutine, but before its wait, waits while the enemy has to stay. It stops if the enemy was removed
-        /// meanwhile (SellBodies removes Blobs itself), because the rest of it would only fail on a missing object.</summary>
+        /// <summary>Runs the remover's own coroutine, and after each of its waits, keeps waiting while the enemy has to stay. It checks after
+        /// the wait, not before: EverythingCanDie starts its 0.1 s wait before SellBodies has started on the body. It stops if the enemy was
+        /// removed meanwhile (SellBodies removes Blobs itself), because the rest of it would only fail on a missing object.</summary>
         static IEnumerator Waiting(IEnumerator inner, EnemyAI enemy, bool fluff, string remover)
         {
             while (inner.MoveNext())
             {
                 object step = inner.Current;
-                if (step is WaitForSeconds wait)
+                yield return step;
+                if (step is WaitForSeconds)
                 {
                     bool held = false;
-                    while (Hold(enemy, Seconds(wait), fluff, remover)) { held = true; yield return null; }
+                    while (Hold(enemy, 0f, fluff, remover)) { held = true; yield return null; }
                     if (held && !enemy) yield break;
                 }
-                yield return step;
             }
         }
 
