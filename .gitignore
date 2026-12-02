@@ -10,3 +10,6 @@ tools/**/bin/
 tools/**/obj/
 **/__pycache__/
 release/*.zip
+# research notes (private)
+RESEARCH.md
+GAME-DONE
