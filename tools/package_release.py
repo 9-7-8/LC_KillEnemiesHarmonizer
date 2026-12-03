@@ -3,7 +3,7 @@ Builds release/Kill_Enemies_Harmonizer-<version>.zip, laid out like a Thundersto
 For now it's only for a GitHub release (her rule, 2026-12-02: nothing goes to Thunderstore). It never posts anything. Build the mod first:
 dotnet build -c Release src/KillEnemiesHarmonizer
 and package the DLL that passed our game checks (don't build again after them). The Release DLL must hold no test code:
-this checks its types with ilspycmd.
+this checks its types and decompiled code with ilspycmd. With --check it stops before making the zip.
 
 The store page is README.md, with badges added, so the two always match."""
 import glob
@@ -80,7 +80,14 @@ classes = [t[6:] for t in types.stdout.splitlines() if t.startswith('Class ')]
 test_types = [t for t in classes if re.search(r'Test|Driver|Harness|Smoke', t)]
 need(not test_types, 'test code in the release DLL: ' + ', '.join(test_types))
 need(len(classes) > 10, 'ilspycmd listed no classes')
+# and in the decompiled code: the Modpack Builder smoke test's flags and files, or a self-test of our own
+code = subprocess.run(['ilspycmd', dll], capture_output=True, text=True, encoding='utf8')
+need(code.returncode == 0 and 'class Plugin' in code.stdout, 'ilspycmd could not decompile the DLL: ' + code.stderr[-300:])
+found = sorted(set(re.findall(r'--mb-|mb-kill|mb-smoke|SelfTest|self-test|TestLog', code.stdout)))
+need(not found, 'test code in the release DLL: ' + ', '.join(found))
 print(f'  {len(classes)} classes in the DLL, none for tests')
+if '--check' in sys.argv:  # stop before making the zip
+    sys.exit(0)
 
 out = at('release', f'{NAME}-{version}.zip')
 inside = 'BepInEx/plugins/KillEnemiesHarmonizer/KillEnemiesHarmonizer.dll'
