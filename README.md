@@ -1,5 +1,10 @@
 # Kill Enemies Harmonizer
 
+> [!WARNING]
+> **Deprecated (2026-12-03).** Kill Enemies Harmonizer is no longer updated. It has been merged, with the other two harmonizers, into
+> **[Modpack Harmonizer](https://github.com/9-7-8/LC_ModpackHarmonizer)**, which does everything this mod did. Use that instead,
+> and don't install both: Modpack Harmonizer turns its own part off when it finds this one. This repository is archived (read-only).
+
 For modpacks: makes mods that change what happens when an enemy dies work together. **It does nothing on its own.** With none of the
 mods below installed, it doesn't patch anything or even write a settings file. It adds no items, rewards or rules of its own: it only
 fixes clashes between those mods, and lets the host choose when several of them pay for the same kill.
